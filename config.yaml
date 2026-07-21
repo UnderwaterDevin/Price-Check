@@ -1,0 +1,17 @@
+# Your favorites and price thresholds. Replace the examples with your real items.
+# item_id is the number at the end of the Walmart product URL (.../ip/.../<item_id>).
+# See config.example.yaml for full field docs.
+
+settings:
+  quantity_default: 1
+  realert_drop: 0.50
+
+favorites:
+  - name: "Dr Pepper 12pk cans"
+    item_id: "16919272"
+    threshold: 6.48
+    quantity: 2
+
+  - name: "Coca-Cola 12pk cans"
+    item_id: "10450114"
+    threshold: 6.99

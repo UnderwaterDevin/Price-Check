@@ -1,0 +1,13 @@
+# Secrets & local env
+.env
+
+# Dedup state (regenerated each run; persisted via Actions cache in CI)
+state.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/

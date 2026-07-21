@@ -1,0 +1,24 @@
+# Price-Check configuration.
+# Copy to config.yaml and edit. config.yaml is what you tune day to day.
+
+settings:
+  # Default quantity added to the cart when an item isn't given its own.
+  quantity_default: 1
+
+  # Re-alert only if the price has fallen at least this many dollars below the
+  # last price we alerted you about (prevents nagging on tiny wiggles while
+  # a price sits under threshold). Set to 0 to alert on any new run below.
+  realert_drop: 0.50
+
+favorites:
+  # item_id is the number at the END of the Walmart product URL, e.g.
+  #   https://www.walmart.com/ip/Dr-Pepper-Soda-12-fl-oz-Cans-12-Pack/16919272
+  #                                                                    ^^^^^^^^
+  - name: "Dr Pepper 12pk cans"
+    item_id: "16919272"
+    threshold: 6.48        # alert when price is <= this
+    quantity: 2            # optional; falls back to settings.quantity_default
+
+  - name: "Coca-Cola 12pk cans"
+    item_id: "10450114"
+    threshold: 6.99
