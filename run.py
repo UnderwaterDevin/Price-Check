@@ -85,7 +85,14 @@ def main(argv: list[str] | None = None) -> int:
     else:
         serpapi_key = secrets.serpapi_key
 
-    provider = SerpApiProvider(api_key=serpapi_key)
+    if not config.store_id:
+        log.warning(
+            "No store_id set in config — prices will be Walmart's generic online "
+            "price, NOT your local store's Walmart+ delivery price. "
+            "Set settings.store_id in config.yaml (see README)."
+        )
+
+    provider = SerpApiProvider(api_key=serpapi_key, store_id=config.store_id)
     state = State.load(args.state)
 
     deals = evaluate(config, provider, state)

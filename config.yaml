@@ -3,6 +3,10 @@
 # See config.example.yaml for full field docs.
 
 settings:
+  # Your local Walmart store number — REQUIRED for accurate Walmart+ delivery
+  # prices. Find it in your store's page URL: walmart.com/store/<store_id>-...
+  # (Replace the example below with yours.)
+  store_id: "3520"
   quantity_default: 1
   realert_drop: 0.50
 

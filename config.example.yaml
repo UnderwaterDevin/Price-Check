@@ -2,6 +2,13 @@
 # Copy to config.yaml and edit. config.yaml is what you tune day to day.
 
 settings:
+  # Your LOCAL Walmart store number. This is what makes prices reflect your
+  # store's Walmart+ delivery price instead of Walmart's generic online price.
+  # Find it: go to walmart.com, set your store / delivery address, then open your
+  # store's page — the number in the URL is it: walmart.com/store/<store_id>-...
+  # Leave blank/unset to fall back to national online pricing (not recommended).
+  store_id: "3520"
+
   # Default quantity added to the cart when an item isn't given its own.
   quantity_default: 1
 

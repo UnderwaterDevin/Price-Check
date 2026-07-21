@@ -33,6 +33,7 @@ class Config:
     favorites: list[Favorite]
     quantity_default: int = 1
     realert_drop: float = 0.50
+    store_id: str | None = None
     settings: dict = field(default_factory=dict)
 
 
@@ -49,6 +50,8 @@ def load_config(path: str | os.PathLike = "config.yaml") -> Config:
 
     quantity_default = int(settings.get("quantity_default", 1))
     realert_drop = float(settings.get("realert_drop", 0.50))
+    store_id = settings.get("store_id")
+    store_id = str(store_id).strip() if store_id not in (None, "") else None
 
     raw_favorites = raw.get("favorites")
     if not raw_favorites:
@@ -63,6 +66,7 @@ def load_config(path: str | os.PathLike = "config.yaml") -> Config:
         favorites=favorites,
         quantity_default=quantity_default,
         realert_drop=realert_drop,
+        store_id=store_id,
         settings=settings,
     )
 

@@ -31,10 +31,25 @@ def test_valid_config(tmp_path):
     cfg = load_config(p)
     assert cfg.quantity_default == 3
     assert cfg.realert_drop == 0.25
+    assert cfg.store_id is None  # not set in this fixture
     assert len(cfg.favorites) == 2
     assert cfg.favorites[0].quantity == 2
     # Falls back to quantity_default when not specified.
     assert cfg.favorites[1].quantity == 3
+
+
+def test_store_id_parsed(tmp_path):
+    p = write(
+        tmp_path,
+        """
+        settings:
+          store_id: 3520
+        favorites:
+          - {name: A, item_id: "1", threshold: 5}
+        """,
+    )
+    cfg = load_config(p)
+    assert cfg.store_id == "3520"  # coerced to string
 
 
 def test_missing_file():

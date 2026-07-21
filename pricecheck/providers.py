@@ -25,6 +25,7 @@ class PriceResult:
     in_stock: bool
     title: str
     url: str
+    store_id: str | None = None  # the store the price actually came from, if known
 
     @property
     def ok(self) -> bool:
@@ -53,10 +54,19 @@ class SerpApiProvider(PriceProvider):
 
     ENDPOINT = "https://serpapi.com/search"
 
-    def __init__(self, api_key: str, timeout: float = 30.0, session=None):
+    def __init__(
+        self,
+        api_key: str,
+        store_id: str | None = None,
+        timeout: float = 30.0,
+        session=None,
+    ):
         if not api_key:
             raise ValueError("SerpApiProvider requires an api_key.")
         self._api_key = api_key
+        # store_id makes SerpApi return the LOCAL store's price (what you'd pay for
+        # Walmart+ delivery). Without it you get a generic national/online price.
+        self._store_id = str(store_id).strip() if store_id else None
         self._timeout = timeout
         self._session = session or requests.Session()
 
@@ -66,6 +76,8 @@ class SerpApiProvider(PriceProvider):
             "product_id": item_id,
             "api_key": self._api_key,
         }
+        if self._store_id:
+            params["store_id"] = self._store_id
         try:
             resp = self._session.get(self.ENDPOINT, params=params, timeout=self._timeout)
         except requests.RequestException as exc:
@@ -105,12 +117,18 @@ class SerpApiProvider(PriceProvider):
         price = _extract_price(product)
         in_stock = _extract_in_stock(product, price)
 
+        # Which store this price reflects (echoed back by SerpApi).
+        search_info = data.get("search_information") or {}
+        resolved_store = search_info.get("store_id")
+        resolved_store = str(resolved_store).strip() if resolved_store else None
+
         return PriceResult(
             item_id=item_id,
             price=price,
             in_stock=in_stock,
             title=title,
             url=url,
+            store_id=resolved_store,
         )
 
 

@@ -21,8 +21,9 @@ GitHub Actions (cron, twice daily)
    Pushover ──► 📲 one notification, one combined "add all to cart" link
 ```
 
-- **Price data:** [SerpApi](https://serpapi.com/walmart-product-api) (direct
-  scraping doesn't work — Walmart's anti-bot is ~9/10 and blocks cloud IPs).
+- **Price data:** [SerpApi](https://serpapi.com/walmart-product-api), scoped to
+  **your local store** via `store_id` so prices match your Walmart+ delivery
+  (direct scraping doesn't work — Walmart's anti-bot is ~9/10 and blocks cloud IPs).
 - **Notifications:** [Pushover](https://pushover.net) — reliable phone push with
   a tappable action button.
 - **Scheduling:** GitHub Actions cron — runs in the cloud, free, even when your
@@ -38,7 +39,30 @@ GitHub Actions (cron, twice daily)
 | `PUSHOVER_USER` | Install the Pushover app ($5 one-time, iOS/Android), your **user key** is on your [dashboard](https://pushover.net). |
 | `PUSHOVER_TOKEN` | Create an application at [pushover.net/apps/build](https://pushover.net/apps/build) (name it "Price-Check"), copy its **API token**. |
 
-### 2. Pick your favorites
+### 2. Set your local store (important!)
+
+Walmart prices are **store-specific**, and Walmart+ delivery is priced at your
+*local* store — not the generic walmart.com online price. So set your store number
+in [`config.yaml`](config.yaml):
+
+```yaml
+settings:
+  store_id: "3520"   # ← your local Walmart store number
+```
+
+**Finding your `store_id`:** on walmart.com, set your store / delivery address,
+then open your store's page. The number in the URL is it:
+
+```
+https://www.walmart.com/store/3520-anytown-st
+                              ^^^^  ← store_id
+```
+
+Without a `store_id` the tool still runs, but prices reflect Walmart's national
+online price and won't match what you'd actually pay for delivery. Each run logs
+which store the price came from so you can confirm it's yours.
+
+### 3. Pick your favorites
 
 Edit [`config.yaml`](config.yaml). For each soda you want to watch:
 
@@ -58,12 +82,12 @@ https://www.walmart.com/ip/Dr-Pepper-Soda-12-fl-oz-Cans-12-Pack/16919272
                                                                  ^^^^^^^^  ← item_id
 ```
 
-### 3. Add the secrets to GitHub
+### 4. Add the secrets to GitHub
 
 In this repo: **Settings → Secrets and variables → Actions → New repository secret**,
 and add `SERPAPI_KEY`, `PUSHOVER_TOKEN`, and `PUSHOVER_USER`.
 
-### 4. Turn it on
+### 5. Turn it on
 
 The workflow ([`.github/workflows/price-check.yml`](.github/workflows/price-check.yml))
 runs automatically twice a day. To test it now, go to **Actions → Price Check →
