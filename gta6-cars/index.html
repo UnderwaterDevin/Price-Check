@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leonida car guide</title>
+<meta name="claude:search" content="Browsable guide to all 157 standard base-model cars in Grand Theft Auto VI, with one-off standout vehicles left out to avoid spoilers. Browse by car-culture scene (JDM, muscle, exotics, lowriders, sleepers, trucks), sort by speed, handling, torque-to-weight or price, filter by make, drivetrain and decade, compare three cars and save favorites. Coral sunset showroom with drawn side profiles. Also: GTA 6 vehicle database, car list, car finder.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c101b);--ink:light-dark(#2a1024,#f9ece8);--soft:light-dark(#6d5367,#c3aabb);--card:light-dark(#fdeee9,#2c1b2a);--line:light-dark(#ecd3cc,#49324a);--teal:light-dark(#00717d,#4fd0d6);--on:light-dark(#fff,#1c101b);--coral:light-dark(#ff8468,#b8433d);--coral2:light-dark(#f56c52,#993433);--sun:light-dark(#ffd15c,#f3a64b);--stage:light-dark(#2a1024,#fff5f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}svg{display:block;width:100%;height:auto;overflow:visible}
+button,select,input{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px}
+button{cursor:pointer}button:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.w{max-width:1272px;margin:auto;padding-inline:16px}
+#stage{background:var(--coral);color:var(--stage);position:relative;overflow:hidden}
+#stage .w{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:8px 32px;align-items:end;padding-block:20px 22px}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+h1{font-size:26px;grid-column:1/-1}h1 small{font:500 16px Barlow,sans-serif;margin-left:8px;white-space:nowrap}
+#lead h2{font-size:clamp(34px,5.4vw,56px)}#lead p{max-width:44ch}
+#lead dl{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0 14px}dt{font-size:14px}dd{margin:0}
+#lead dd{font:700 28px/1 "Barlow Condensed",sans-serif}
+#lead button,.on,#go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#stage #lead button{background:var(--stage);color:light-dark(#fff,#2a1024);border:0}
+#hero{background:none;border:0;padding:0;cursor:pointer}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+#tabs button{flex:none;border-radius:22px;font-weight:600;padding-inline:14px}#tabs i{font-style:normal;font-weight:400;opacity:.75;margin-left:5px}
+#tabs .on{background:var(--teal);border-color:var(--teal);color:var(--on)}
+#tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)) auto auto;gap:8px;padding-block:18px 0}
+#filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:8px;padding-block:8px 0}
+label span{display:block;font-size:14px;color:var(--soft)}label select,label input{width:100%}
+#tools button,#filters button{align-self:end;white-space:nowrap}
+#say{padding-block:18px 4px}#say h2{font-size:32px}#say p{color:var(--soft);max-width:70ch}
+#list h3{font-size:24px;padding:24px 0 10px}#list h3 small{font:400 16px Barlow,sans-serif;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;padding-top:12px}
+.card{background:var(--card);border-radius:12px;position:relative;content-visibility:auto;contain-intrinsic-size:270px 260px}
+.card>button:first-child{display:block;width:100%;height:100%;border:0;background:none;text-align:left;padding:14px;border-radius:12px;line-height:1.35}
+.card:hover svg{transform:translateX(-5px)}.card svg{transition:transform .2s;margin:10px 0 12px}
+.card b{display:block;font:700 23px/1.1 "Barlow Condensed",sans-serif;padding-right:44px}
+.card span{display:block;font-size:14px;color:var(--soft)}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--ink);font-size:15px}.row strong{font:700 20px "Barlow Condensed",sans-serif;color:var(--teal);white-space:nowrap}
+.star{position:absolute;right:4px;top:4px;width:44px;border:0;background:none;padding:10px}.star svg{fill:none;stroke:var(--soft);stroke-width:1.7;margin:0!important;transform:none!important}.star[aria-pressed=true] svg{fill:var(--sun);stroke:var(--ink)}
+.scroll{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th button{border:0;background:none;padding:0;font-weight:600}th[aria-sort] button{color:var(--teal);text-decoration:underline}td button{border:0;background:none;padding:0;text-align:left;font-weight:600}
+#none{padding:48px 0;text-align:center}
+#tray{position:sticky;bottom:0;z-index:3;background:var(--ink);color:var(--bg)}#tray .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:10px}#tray button{background:none;color:inherit;border-color:currentColor}#tray #go{background:var(--sun);color:#2a1024;border:0;margin-left:auto;font-weight:600}
+[hidden]{display:none!important}
+dialog{border:0;border-radius:16px;padding:0;width:min(960px,calc(100vw - 20px));max-height:calc(100dvh - 20px);background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#1c101bcc}
+.top{background:var(--coral);color:var(--stage);padding:14px 18px 10px}.top header{display:flex;gap:8px;align-items:start}.top header div{flex:1}.top h2{font-size:clamp(28px,5vw,42px)}
+.top button{background:var(--stage);color:light-dark(#fff,#2a1024);border:0}.top>svg{max-width:640px;margin:6px auto 10px}
+#paint{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}#paint button{width:44px;padding:0;background:none;display:grid;place-items:center}#paint i{width:28px;height:28px;border-radius:50%;border:2px solid var(--stage)}#paint [aria-pressed=true] i{box-shadow:0 0 0 3px var(--sun)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;padding:18px}.cols h3{font-size:22px;margin-bottom:8px}
+.bar{display:grid;grid-template-columns:120px 1fr 34px 62px;gap:8px;align-items:center;padding:4px 0}.bar u{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar u i{display:block;height:100%;background:var(--teal)}.bar b{text-align:right}.bar small{font-size:14px;color:var(--soft)}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:0}.spec dt{color:var(--soft)}.spec dd{font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.full{grid-column:1/-1}
+#cmp .cars{display:grid;gap:10px;padding:18px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}#cmp h3{font-size:22px}#cmp .best{color:var(--teal);font-weight:700}#cmp th{text-align:left;font-weight:500;color:var(--soft);white-space:normal}#cmp table{table-layout:fixed}#cmp td{text-align:left;white-space:normal}
+footer{margin-top:44px;background:var(--card);padding-block:24px}footer p{max-width:80ch;margin-bottom:8px;font-size:15px}
+@media(max-width:860px){#tools{grid-template-columns:1fr 1fr}#tools label:first-child{grid-column:1/-1}#filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){#stage .w{grid-template-columns:minmax(0,1fr)}#hero{order:-1}h1{order:-2}h1 small{display:block;margin:4px 0 0}.cols{grid-template-columns:minmax(0,1fr)}#filters{grid-template-columns:1fr 1fr}.bar{grid-template-columns:104px 1fr 30px 58px}#lead dl{gap:4px 18px}#scene{height:250px}h1 small{white-space:normal}#cmp .cars{padding:10px;gap:6px}#cmp td,#cmp th{padding:4px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<section id="stage"><svg id="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="800" cy="215" r="165" fill="var(--sun)"/><rect y="352" width="1200" height="80" fill="var(--coral2)"/><g id="palms" fill="none" stroke="var(--coral2)" stroke-linecap="round"></g></svg>
+<div class="w"><h1>Leonida car guide<small>All 157 standard cars in GTA 6. No one-offs, no spoilers.</small></h1><div id="lead" aria-live="polite"></div><button id="hero"></button></div></section>
+<nav aria-label="Car scenes"><div class="w" id="tabs"></div></nav>
+<main class="w">
+<div id="tools"><label><span>Search</span><input id="q" type="search" placeholder="Try Comet, Skyline or convertible"></label><label><span>Sort by</span><select id="sort"></select></label><label><span>Group by</span><select id="group"></select></label><button id="view"></button><button id="more" aria-expanded="false" aria-controls="filters">Filters</button></div>
+<div id="filters" hidden></div>
+<div id="say" aria-live="polite"><h2></h2><p></p></div><div id="list"></div></main>
+<div id="tray" hidden><div class="w"></div></div>
+<footer><div class="w"><p><strong>What's left out.</strong> The game's one-off "standout" cars, plus motorcycles, boats, aircraft and service vehicles such as police cars, taxis and big rigs. A few cars are edition rewards rather than street finds, and say so.</p>
+<p><strong>Where the numbers come from.</strong> The five 0 to 10 scores, ratings and prices are in-game figures from a community dataset taken in December 2026, not published by Rockstar. Torque and weight are converted to lb-ft and lb from that dataset, assuming Nm and kg. A blank means nobody has recorded it.</p>
+<p><strong>What's opinion.</strong> Rockstar never names the real cars, so the "looks like" matches and scene tags are community identifications and our own read. Drawings and paint colors show the body style and aren't screenshots.</p><p>Unofficial fan page, not affiliated with Rockstar Games.</p></div></footer>
+<dialog id="car" aria-label="Car details"></dialog><dialog id="cmp" aria-label="Compare cars"></dialog>
+<script src="cars.js"></script><script src="draw.js"></script><script src="app.js"></script>
+</body></html>
